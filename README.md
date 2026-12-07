@@ -52,7 +52,7 @@ Render Free после простоя «засыпает» — первый за
 Про ошейник + GPS + SIM: **[docs/COLLAR_INTEGRATION.md](docs/COLLAR_INTEGRATION.md)**.  
 Пилот **TK919 4G** (SMS `adminip` → наш сервер): **[docs/TK919_INTEGRATION.md](docs/TK919_INTEGRATION.md)**.  
 **Живые координаты в приложении** (VPS TCP → Render → карта): **[docs/COLLAR_LIVE_SETUP.md](docs/COLLAR_LIVE_SETUP.md)** · шпаргалка SMS: **[docs/TK919_SIM_SMS_шпаргалка_СПБ.pdf](docs/TK919_SIM_SMS_шпаргалка_СПБ.pdf)**.  
-**Для пользователей (чайникам):** **[docs/ИНСТРУКЦИЯ_ДЛЯ_ПОЛЬЗОВАТЕЛЯ.md](docs/ИНСТРУКЦИЯ_ДЛЯ_ПОЛЬЗОВАТЕЛЯ.md)** — установка PWA + SMS ошейника на примерах.
+**Инструкция для пользователей:** **[docs/ИНСТРУКЦИЯ_ДЛЯ_ПОЛЬЗОВАТЕЛЯ.md](docs/ИНСТРУКЦИЯ_ДЛЯ_ПОЛЬЗОВАТЕЛЯ.md)** — установка PWA + SMS ошейника на примерах.
 
 ### Симбиоз с ошейником (схема)
 
