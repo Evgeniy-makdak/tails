@@ -36,8 +36,12 @@ Render https://tailio-chat.onrender.com
 
 ## A. Что купить / создать (VPS)
 
-### A1. Выберите хостинг
-Любой с **публичным IPv4** (белый IP). Удобно в РФ: Timeweb, Selectel, Aeza, FirstVDS и т.п.
+### A1. Хостинг (в этом проекте — Timeweb)
+Панель входа: **https://hosting.timeweb.ru/**  
+Создание облачного сервера: **https://timeweb.cloud/docs/cloud-servers/manage-servers/create-server**  
+VPS Ubuntu: **https://timeweb.cloud/services/vps-ubuntu**
+
+Нужен сервер с **публичным IPv4** (белый IP). Печатная шпаргалка: [TK919_SIM_SMS_шпаргалка_СПБ.pdf](./TK919_SIM_SMS_шпаргалка_СПБ.pdf).
 
 Минимум на старте:
 - 1 vCPU, 1 GB RAM (лучше 2 GB)

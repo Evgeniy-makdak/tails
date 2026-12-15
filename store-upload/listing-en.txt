@@ -1,0 +1,33 @@
+App name:
+Taily
+
+Subtitle / short description:
+Pet map, geofences, SOS and specialist chat
+
+Category:
+Lifestyle / Pets
+
+Full description (EN):
+Taily helps dog and cat owners stay on top of pet safety and wellness.
+
+• See your pet on the map
+• Set geofences and get alerts
+• Keep a health profile
+• Turn on SOS if your pet goes missing
+• Chat with a specialist
+
+A GPS collar needs its own SIM with mobile data and setup per the guide. Coordinates go to our server and show up in the app.
+
+Support URL: https://github.com/Evgeniy-makdak/tails
+Contact: support@tailio.app
+Privacy Policy: https://evgeniy-makdak.github.io/tails/legal/privacy-policy.html
+Terms: https://evgeniy-makdak.github.io/tails/legal/terms.html
+
+Keywords:
+pet,dog,cat,gps,collar,geofence,map,sos,health,tracker
+
+Promotional text:
+Keep your pet on the map with geofences and SOS — Taily is built for everyday safety.
+
+What's New (1.0.0):
+First release: map, geofences, health, SOS, and specialist chat.

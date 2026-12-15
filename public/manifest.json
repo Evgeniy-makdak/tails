@@ -1,7 +1,7 @@
 {
-  "name": "Хвостик",
-  "short_name": "Хвостик",
-  "description": "Живой GPS-ошейник и дневник питомца",
+  "name": "Taily",
+  "short_name": "Taily",
+  "description": "Карта, геозоны, SOS и чат для заботы о питомце",
   "lang": "ru",
   "dir": "ltr",
   "start_url": "/tails/",

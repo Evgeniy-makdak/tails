@@ -1,0 +1,18 @@
+Google Play Data safety — черновик для Taily
+
+Собирает ли приложение данные? Yes
+
+Данные:
+- Email address — Collected, not shared with other companies for their use; App functionality; Optional/Required depending on registration flow
+- Approximate / Precise location — Collected for map & pet safety; App functionality
+- Photos — Collected when user attaches pet/chat media; App functionality
+- Messages / chat content — Collected for specialist chat; App functionality
+- Device or other IDs — as needed for session/account; App functionality
+
+Шифрование при передаче: Yes (HTTPS)
+Можно ли запросить удаление: Yes (через support@tailio.app / support channel)
+
+Не собираем для рекламы / не продаём данные.
+
+Privacy policy:
+https://evgeniy-makdak.github.io/tails/legal/privacy-policy.html

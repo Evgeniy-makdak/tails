@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Хвостик",
+    "name": "Taily",
     "slug": "hvostik",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -17,11 +17,11 @@
       "supportsTablet": false,
       "bundleIdentifier": "com.hvostik.app",
       "infoPlist": {
-        "CFBundleDisplayName": "Хвостик",
-        "NSCameraUsageDescription": "Хвостик использует камеру, чтобы прикрепить фото питомца в чат со специалистом.",
-        "NSPhotoLibraryUsageDescription": "Хвостик использует галерею для вложений в чат и профиля питомца.",
-        "NSMicrophoneUsageDescription": "Хвостик использует микрофон для голосового набора в чате.",
-        "NSLocationWhenInUseUsageDescription": "Хвостик показывает положение питомца на карте. Пока ошейник не подключён, используется геолокация устройства."
+        "CFBundleDisplayName": "Taily",
+        "NSCameraUsageDescription": "Taily использует камеру, чтобы прикрепить фото питомца в чат со специалистом.",
+        "NSPhotoLibraryUsageDescription": "Taily использует галерею для вложений в чат и профиля питомца.",
+        "NSMicrophoneUsageDescription": "Taily использует микрофон для голосового набора в чате.",
+        "NSLocationWhenInUseUsageDescription": "Taily показывает положение питомца на карте. Пока ошейник не подключён, используется геолокация устройства."
       }
     },
     "android": {
@@ -41,8 +41,8 @@
     "web": {
       "favicon": "./assets/favicon.png",
       "bundler": "metro",
-      "name": "Хвостик",
-      "shortName": "Хвостик",
+      "name": "Taily",
+      "shortName": "Taily",
       "themeColor": "#8B7FFF",
       "backgroundColor": "#FFFFFF",
       "output": "single",
@@ -59,14 +59,14 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Хвостик показывает положение питомца на карте. Пока ошейник не подключён, используется геолокация устройства."
+          "locationWhenInUsePermission": "Taily показывает положение питомца на карте. Пока ошейник не подключён, используется геолокация устройства."
         }
       ],
       [
         "expo-image-picker",
         {
-          "photosPermission": "Хвостик использует галерею для вложений в чат.",
-          "cameraPermission": "Хвостик использует камеру для вложений в чат.",
+          "photosPermission": "Taily использует галерею для вложений в чат.",
+          "cameraPermission": "Taily использует камеру для вложений в чат.",
           "microphonePermission": false
         }
       ]

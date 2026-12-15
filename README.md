@@ -193,6 +193,10 @@ QR `exp://…` → Камера (iPhone) или Scan QR в Expo Go (Android).
 
 ## Сборка в App Store и Google Play
 
+**Не Capacitor** — это Expo/RN. Пошагово: **[docs/store/PUBLISH_EXPO_EAS.md](docs/store/PUBLISH_EXPO_EAS.md)**.  
+Готовые иконки, скрины, листинг и legal: **[store-upload/](store-upload/README.md)**.  
+Разбор сторонней PDF-инструкции: **[docs/store/00-ПРОВЕРКА_ИНСТРУКЦИИ.md](docs/store/00-ПРОВЕРКА_ИНСТРУКЦИИ.md)**.
+
 | Платформа | Как |
 | --- | --- |
 | **iOS** | [EAS Build](https://docs.expo.dev/build/introduction/) → App Store Connect (`com.hvostik.app`) |
@@ -207,6 +211,9 @@ eas build --platform android --profile production
 ```
 
 Папки `ios/` / `android/` в git не хранятся — их собирает EAS.
+
+Privacy / Terms (Pages):  
+https://evgeniy-makdak.github.io/tails/legal/privacy-policy.html · https://evgeniy-makdak.github.io/tails/legal/terms.html
 
 ---
 

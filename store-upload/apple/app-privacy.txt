@@ -1,0 +1,33 @@
+App Privacy (App Store Connect) — черновик ответов для Taily
+
+Типы данных:
+1) Contact Info → Email Address
+   - Linked to user: Yes
+   - Used for tracking: No
+   - Purpose: App Functionality / Account
+
+2) Location → Precise Location
+   - Linked to user: Yes (pet/device/collar context)
+   - Used for tracking: No
+   - Purpose: App Functionality
+   - Collected from device GPS and/or collar when connected
+
+3) Photos / Videos (if user attaches)
+   - Linked to user: Yes
+   - Used for tracking: No
+   - Purpose: App Functionality
+
+4) Other User Content → Chat messages, pet profile
+   - Linked to user: Yes
+   - Used for tracking: No
+   - Purpose: App Functionality
+
+5) Identifiers → User ID (local / account)
+   - Linked to user: Yes
+   - Used for tracking: No
+   - Purpose: App Functionality
+
+Не отмечаем: Advertising Data, Purchase History, Product Interaction analytics (пока нет отдельной аналитики/рекламы).
+
+Privacy Policy URL:
+https://evgeniy-makdak.github.io/tails/legal/privacy-policy.html

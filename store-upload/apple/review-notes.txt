@@ -1,0 +1,8 @@
+Demo login: demo@tailio.app
+OTP / verification code: 111111
+(Email sending is not enabled in this build; the OTP screen shows the demo code.)
+
+Please allow Location (While Using) to exercise the map.
+In-app chat uses https://tailio-chat.onrender.com — first request after idle may take up to a minute (free hosting cold start).
+
+GPS collar hardware is optional for review. Without a live collar the map location endpoint may be empty; core UI (home, health, geofences, chat, SOS flows) remains testable.
