@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useI18n } from '../../i18n';
@@ -8,7 +8,7 @@ import { colors, radius } from '../../theme';
 type Props = {
   style?: StyleProp<ViewStyle>;
   respectSafeArea?: boolean;
-  /** floating = absolute (Welcome); inline = in header row (Home) */
+  /** floating = absolute (Welcome); inline = glass pill over Home photo */
   variant?: 'floating' | 'inline';
 };
 
@@ -18,7 +18,15 @@ function LocalePill({ compact }: { compact?: boolean }) {
   const { locale, setLocale } = useI18n();
 
   return (
-    <View style={[styles.pill, compact && styles.pillCompact]}>
+    <View
+      style={[
+        styles.pill,
+        compact && styles.pillGlass,
+        compact && Platform.OS === 'web'
+          ? ({ backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)' } as object)
+          : null,
+      ]}
+    >
       {OPTIONS.map((code) => {
         const active = locale === code;
         return (
@@ -28,10 +36,21 @@ function LocalePill({ compact }: { compact?: boolean }) {
             accessibilityState={{ selected: active }}
             accessibilityLabel={code === 'ru' ? 'Русский' : 'English'}
             onPress={() => setLocale(code)}
-            style={[styles.option, compact && styles.optionCompact, active && styles.optionActive]}
+            style={[
+              styles.option,
+              compact && styles.optionCompact,
+              active && (compact ? styles.optionActiveGlass : styles.optionActive),
+            ]}
             hitSlop={4}
           >
-            <Text style={[styles.label, compact && styles.labelCompact, active && styles.labelActive]}>
+            <Text
+              style={[
+                styles.label,
+                compact && styles.labelGlass,
+                compact && styles.labelCompact,
+                active && styles.labelActive,
+              ]}
+            >
               {code.toUpperCase()}
             </Text>
           </Pressable>
@@ -87,9 +106,13 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     shadowOffset: { width: 0, height: 2 },
   },
-  pillCompact: {
-    shadowOpacity: 0.06,
-    shadowRadius: 4,
+  /** Home: frosted pill so the scene shows through (matches status card glass). */
+  pillGlass: {
+    backgroundColor: 'rgba(255,255,255,0.28)',
+    borderColor: 'rgba(255,255,255,0.45)',
+    shadowOpacity: 0,
+    shadowRadius: 0,
+    elevation: 0,
   },
   option: {
     minWidth: 36,
@@ -106,12 +129,18 @@ const styles = StyleSheet.create({
   optionActive: {
     backgroundColor: colors.purple,
   },
+  optionActiveGlass: {
+    backgroundColor: 'rgba(139, 127, 255, 0.92)',
+  },
   label: {
     fontFamily: 'Inter_600SemiBold',
     fontSize: 11,
     lineHeight: 14,
     letterSpacing: 0.4,
     color: colors.muted,
+  },
+  labelGlass: {
+    color: 'rgba(22, 22, 26, 0.72)',
   },
   labelCompact: {
     fontSize: 10,
