@@ -8,13 +8,49 @@ import { colors, radius } from '../../theme';
 type Props = {
   style?: StyleProp<ViewStyle>;
   respectSafeArea?: boolean;
+  /** floating = absolute (Welcome); inline = in header row (Home) */
+  variant?: 'floating' | 'inline';
 };
 
 const OPTIONS: Locale[] = ['ru', 'en'];
 
-export function LanguageSwitcher({ style, respectSafeArea = true }: Props) {
-  const insets = useSafeAreaInsets();
+function LocalePill({ compact }: { compact?: boolean }) {
   const { locale, setLocale } = useI18n();
+
+  return (
+    <View style={[styles.pill, compact && styles.pillCompact]}>
+      {OPTIONS.map((code) => {
+        const active = locale === code;
+        return (
+          <Pressable
+            key={code}
+            accessibilityRole="button"
+            accessibilityState={{ selected: active }}
+            accessibilityLabel={code === 'ru' ? 'Русский' : 'English'}
+            onPress={() => setLocale(code)}
+            style={[styles.option, compact && styles.optionCompact, active && styles.optionActive]}
+            hitSlop={4}
+          >
+            <Text style={[styles.label, compact && styles.labelCompact, active && styles.labelActive]}>
+              {code.toUpperCase()}
+            </Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+export function LanguageSwitcher({ style, respectSafeArea = true, variant = 'floating' }: Props) {
+  const insets = useSafeAreaInsets();
+
+  if (variant === 'inline') {
+    return (
+      <View style={style}>
+        <LocalePill compact />
+      </View>
+    );
+  }
 
   return (
     <View
@@ -25,24 +61,7 @@ export function LanguageSwitcher({ style, respectSafeArea = true }: Props) {
         style,
       ]}
     >
-      <View style={styles.pill}>
-        {OPTIONS.map((code) => {
-          const active = locale === code;
-          return (
-            <Pressable
-              key={code}
-              accessibilityRole="button"
-              accessibilityState={{ selected: active }}
-              accessibilityLabel={code === 'ru' ? 'Русский' : 'English'}
-              onPress={() => setLocale(code)}
-              style={[styles.option, active && styles.optionActive]}
-              hitSlop={4}
-            >
-              <Text style={[styles.label, active && styles.labelActive]}>{code.toUpperCase()}</Text>
-            </Pressable>
-          );
-        })}
-      </View>
+      <LocalePill />
     </View>
   );
 }
@@ -68,12 +87,21 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     shadowOffset: { width: 0, height: 2 },
   },
+  pillCompact: {
+    shadowOpacity: 0.06,
+    shadowRadius: 4,
+  },
   option: {
     minWidth: 36,
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: radius.pill,
     alignItems: 'center',
+  },
+  optionCompact: {
+    minWidth: 30,
+    paddingHorizontal: 8,
+    paddingVertical: 5,
   },
   optionActive: {
     backgroundColor: colors.purple,
@@ -84,6 +112,10 @@ const styles = StyleSheet.create({
     lineHeight: 14,
     letterSpacing: 0.4,
     color: colors.muted,
+  },
+  labelCompact: {
+    fontSize: 10,
+    lineHeight: 12,
   },
   labelActive: {
     color: colors.white,

@@ -108,5 +108,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bg,
     overflow: 'hidden',
     position: 'relative',
+    // Isolate paint under CSS scale so large SVG (e.g. Health ring) scrolls with less stutter on desktop preview.
+    ...(Platform.OS === 'web' ? ({ isolation: 'isolate' } as object) : {}),
   },
 });

@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { memo } from 'react';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
@@ -15,7 +16,7 @@ import { colors, radius, spacing, type } from '../../theme';
 import type { AppStackParamList } from '../../types/navigation';
 import type { MetricId } from '../../types/pet';
 
-function HealthRing({ value, label }: { value: number; label: string }) {
+const HealthRing = memo(function HealthRing({ value, label }: { value: number; label: string }) {
   const size = 168;
   const stroke = 10;
   const r = (size - stroke) / 2;
@@ -23,8 +24,15 @@ function HealthRing({ value, label }: { value: number; label: string }) {
   const offset = c - (value / 100) * c;
 
   return (
-    <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
-      <Svg width={size} height={size} style={{ position: 'absolute' }}>
+    <View
+      style={[
+        styles.ringCanvas,
+        Platform.OS === 'web' ? ({ transform: 'translateZ(0)', willChange: 'transform' } as object) : null,
+      ]}
+      // Keep the ring on its own compositor layer while scrolling (esp. desktop PhoneShell + SVG).
+      collapsable={false}
+    >
+      <Svg width={size} height={size} style={styles.ringSvg} pointerEvents="none">
         <Circle cx={size / 2} cy={size / 2} r={r} stroke={colors.line} strokeWidth={stroke} fill="none" />
         <Circle
           cx={size / 2}
@@ -44,7 +52,7 @@ function HealthRing({ value, label }: { value: number; label: string }) {
       <Text style={styles.ringLabel}>{label}</Text>
     </View>
   );
-}
+});
 
 export function HealthScreen() {
   const { t, locale } = useI18n();
@@ -60,7 +68,19 @@ export function HealthScreen() {
   return (
     <SafeAreaView style={styles.root} edges={['top']}>
       <StatusBar style="dark" />
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        style={styles.scroll}
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+        scrollEventThrottle={16}
+        keyboardShouldPersistTaps="handled"
+        {...(Platform.OS === 'web'
+          ? ({
+              // Native-feeling overflow on web; reduces paint stutter vs default RN-web scroll under PhoneShell scale.
+              overScrollMode: 'never',
+            } as object)
+          : { removeClippedSubviews: true })}
+      >
         <View style={styles.header}>
           <Pressable
             style={styles.switcher}
@@ -151,6 +171,9 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.bg,
   },
+  scroll: {
+    flex: 1,
+  },
   content: {
     padding: spacing.xl,
     paddingBottom: 120,
@@ -184,6 +207,15 @@ const styles = StyleSheet.create({
   ringWrap: {
     alignItems: 'center',
     gap: 6,
+  },
+  ringCanvas: {
+    width: 168,
+    height: 168,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  ringSvg: {
+    position: 'absolute',
   },
   ringValue: {
     fontSize: 36,

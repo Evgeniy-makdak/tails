@@ -10,6 +10,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { PetProfileForm } from '../../components/pet/PetProfileForm';
 import { Button } from '../../components/ui/Button';
+import { LanguageSwitcher } from '../../components/ui/LanguageSwitcher';
 import { emptyPetProfile, profileFromPet, profilePatch, type PetProfileInput } from '../../data/auth';
 import { EMPTY_ROOM, PHOTO_LIBRARY } from '../../data/photos';
 import { useI18n } from '../../i18n';
@@ -96,10 +97,13 @@ export function HomeScreen() {
                 <Ionicons name="chevron-down" size={22} color={colors.ink} />
               </Pressable>
             </View>
-            <Pressable onPress={() => navigation.navigate('Notifications')} hitSlop={10} style={styles.bellBtn}>
-              <Ionicons name="notifications-outline" size={24} color={colors.ink} />
-              {unread ? <View style={styles.bellDot} /> : null}
-            </Pressable>
+            <View style={styles.headerRight}>
+              <LanguageSwitcher variant="inline" />
+              <Pressable onPress={() => navigation.navigate('Notifications')} hitSlop={10} style={styles.bellBtn}>
+                <Ionicons name="notifications-outline" size={24} color={colors.ink} />
+                {unread ? <View style={styles.bellDot} /> : null}
+              </Pressable>
+            </View>
           </View>
 
           {addMode && (pet.gallery?.length ?? 0) > 0 ? (
@@ -430,6 +434,12 @@ const styles = StyleSheet.create({
     fontSize: 28,
     lineHeight: 32,
     color: colors.ink,
+  },
+  headerRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    flexShrink: 0,
   },
   bellBtn: {
     width: 28,
